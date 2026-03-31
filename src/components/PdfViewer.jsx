@@ -34,23 +34,45 @@ export default function PdfViewer({ url, onTextSelected, lastPage, onPageChanged
     onPageChanged?.(p);
   }, [numPages, onPageChanged]);
 
-  // Handle text selection on the PDF page
-  const handleMouseUp = useCallback(() => {
-    setTimeout(() => {
-      const selection = window.getSelection();
-      if (selection && selection.toString().trim()) {
-        const text = selection.toString().trim();
+  const handleSelection = useCallback(() => {
+    const selection = window.getSelection();
+    if (selection && selection.toString().trim()) {
+      const text = selection.toString().trim();
+      if (selection.rangeCount > 0) {
         const range = selection.getRangeAt(0);
         const rect = range.getBoundingClientRect();
-        onTextSelected(text, {
-          x: rect.left + rect.width / 2,
-          y: rect.top,
-          width: rect.width,
-          height: rect.height,
-        });
+        
+        if (rect.width > 0 && rect.height > 0) {
+          onTextSelected(text, {
+            x: rect.left + rect.width / 2,
+            y: rect.top,
+            width: rect.width,
+            height: rect.height,
+          });
+        }
       }
-    }, 50);
+    }
   }, [onTextSelected]);
+
+  // Handle immediate interactions
+  const handleInteractionEnd = useCallback(() => {
+    setTimeout(handleSelection, 50);
+  }, [handleSelection]);
+
+  // Handle mobile selection handle dragging
+  useEffect(() => {
+    let timeoutId = null;
+    const onSelectionChange = () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(handleSelection, 500); // Wait for mobile drag to stop
+    };
+    
+    document.addEventListener('selectionchange', onSelectionChange);
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      document.removeEventListener('selectionchange', onSelectionChange);
+    };
+  }, [handleSelection]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -66,7 +88,12 @@ export default function PdfViewer({ url, onTextSelected, lastPage, onPageChanged
   }, [currentPage, goToPage]);
 
   return (
-    <div className="pdf-viewer" ref={containerRef} onMouseUp={handleMouseUp}>
+    <div 
+      className="pdf-viewer" 
+      ref={containerRef} 
+      onMouseUp={handleInteractionEnd}
+      onTouchEnd={handleInteractionEnd}
+    >
       <Document
         file={url}
         onLoadSuccess={onDocumentLoadSuccess}

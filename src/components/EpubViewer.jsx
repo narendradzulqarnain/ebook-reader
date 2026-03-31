@@ -98,30 +98,45 @@ export default function EpubViewer({
     // Fallback native listeners inside the iframe
     rendition.hooks.content.register((contents) => {
       const doc = contents.document;
+      let timeoutId = null;
       
       const handleNativeSelection = () => {
-        setTimeout(() => {
-          const selection = contents.window.getSelection();
-          if (selection && selection.toString().trim()) {
-            const text = selection.toString().trim();
+        const selection = contents.window.getSelection();
+        if (selection && selection.toString().trim()) {
+          const text = selection.toString().trim();
+          if (selection.rangeCount > 0) {
             const range = selection.getRangeAt(0);
             const rect = range.getBoundingClientRect();
             
-            const iframe = viewerRef.current.querySelector('iframe');
-            const iframeRect = iframe ? iframe.getBoundingClientRect() : { left: 0, top: 0 };
-            
-            onTextSelected(text, {
-              x: iframeRect.left + rect.left + rect.width / 2,
-              y: iframeRect.top + rect.top,
-              width: rect.width,
-              height: rect.height,
-            });
+            if (rect.width > 0 && rect.height > 0) {
+              const iframe = viewerRef.current.querySelector('iframe');
+              const iframeRect = iframe ? iframe.getBoundingClientRect() : { left: 0, top: 0 };
+              
+              onTextSelected(text, {
+                x: iframeRect.left + rect.left + rect.width / 2,
+                y: iframeRect.top + rect.top,
+                width: rect.width,
+                height: rect.height,
+              });
+            }
           }
-        }, 50);
+        }
       };
 
-      doc.addEventListener('mouseup', handleNativeSelection);
-      doc.addEventListener('touchend', handleNativeSelection);
+      const deferredSelection = () => {
+        if (timeoutId) clearTimeout(timeoutId);
+        timeoutId = setTimeout(handleNativeSelection, 500); // Wait for mobile drag to stop
+      };
+
+      doc.addEventListener('selectionchange', deferredSelection);
+      doc.addEventListener('mouseup', () => {
+        if (timeoutId) clearTimeout(timeoutId);
+        setTimeout(handleNativeSelection, 50);
+      });
+      doc.addEventListener('touchend', () => {
+        if (timeoutId) clearTimeout(timeoutId);
+        setTimeout(handleNativeSelection, 50);
+      });
     });
 
     // Load TOC
