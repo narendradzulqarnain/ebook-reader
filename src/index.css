@@ -1412,3 +1412,40 @@ img {
     font-size: var(--text-xs);
   }
 }
+
+/* Reader Frames for Desktop */
+.reader-frame-container {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-6) 0;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reader-page-frame {
+  width: 100%;
+  max-width: 850px;
+  height: 100%;
+  background: var(--bg-primary);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .reader-frame-container {
+    padding: 0;
+    background: var(--bg-primary);
+  }
+  .reader-page-frame {
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 100%;
+  }
+}

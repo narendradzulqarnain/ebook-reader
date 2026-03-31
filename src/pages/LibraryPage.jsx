@@ -55,10 +55,19 @@ export default function LibraryPage() {
               title = metadata.title || title;
               author = metadata.creator || author;
             }
-            // Try to get cover
+            // Try to get cover and perfectly persist it as Base64 to prevent offline/reload breakage
             try {
               const coverHref = await book.coverUrl();
-              if (coverHref) coverUrl = coverHref;
+              if (coverHref) {
+                const res = await fetch(coverHref);
+                const blob = await res.blob();
+                // Convert blob to base64
+                coverUrl = await new Promise((resolve) => {
+                  const reader = new FileReader();
+                  reader.onloadend = () => resolve(reader.result);
+                  reader.readAsDataURL(blob);
+                });
+              }
             } catch {}
             book.destroy();
           } catch (e) {
