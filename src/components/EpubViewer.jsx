@@ -30,6 +30,7 @@ export default function EpubViewer({
       height: '100%',
       spread: 'none',
       flow: 'paginated',
+      allowScriptedContent: true,
     });
 
     renditionRef.current = rendition;
