@@ -43,9 +43,15 @@ export default function ReaderPage() {
         }
         setBook(bookData);
 
-        // Create object URL from blob
-        objectUrl = URL.createObjectURL(bookData.fileData);
-        setBookUrl(objectUrl);
+        // Create object URL from blob for PDF, use ArrayBuffer for EPUB.
+        // epub.js handles ArrayBuffers better than Blob URLs because internal ZIP extractors struggle with Range requests on Blobs.
+        if (bookData.type === 'epub') {
+          const buffer = await bookData.fileData.arrayBuffer();
+          setBookUrl(buffer);
+        } else {
+          objectUrl = URL.createObjectURL(bookData.fileData);
+          setBookUrl(objectUrl);
+        }
 
         // Load highlights
         const hl = await getHighlightsByBook(bookId);
