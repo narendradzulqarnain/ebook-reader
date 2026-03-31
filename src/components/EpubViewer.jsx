@@ -40,20 +40,27 @@ export default function EpubViewer({
       const isDark = theme === 'dark';
       rendition.themes.default({
         'body': {
-          'color': isDark ? '#e2e8f0' : '#1e293b',
-          'background': isDark ? '#0f172a' : '#f8fafc',
-          'font-family': "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-          'line-height': '1.7',
-          'padding': '0 16px !important',
-        },
-        'p, div, span, li': {
           'color': isDark ? '#e2e8f0 !important' : '#1e293b !important',
+          'background': isDark ? '#0f172a !important' : '#f8fafc !important',
+          'font-family': "'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important",
+          'line-height': '1.8 !important',
+          'padding': '0 5% !important',
+          'max-width': '800px !important',
+          'margin': '0 auto !important',
         },
-        'a': {
-          'color': '#6366f1 !important',
+        'p': {
+          'margin-bottom': '1.5em !important',
+          'text-indent': '0 !important',
         },
         'h1, h2, h3, h4, h5, h6': {
           'color': isDark ? '#f1f5f9 !important' : '#0f172a !important',
+          'margin-top': '2em !important',
+          'margin-bottom': '1em !important',
+          'font-weight': '700 !important',
+        },
+        'a': {
+          'color': '#6366f1 !important',
+          'text-decoration': 'none !important',
         },
       });
       rendition.themes.fontSize(`${fontSize}%`);
@@ -193,14 +200,27 @@ export default function EpubViewer({
       const isDark = theme === 'dark';
       renditionRef.current.themes.default({
         'body': {
-          'color': isDark ? '#e2e8f0' : '#1e293b',
-          'background': isDark ? '#0f172a' : '#f8fafc',
-        },
-        'p, div, span, li': {
           'color': isDark ? '#e2e8f0 !important' : '#1e293b !important',
+          'background': isDark ? '#0f172a !important' : '#f8fafc !important',
+          'font-family': "'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important",
+          'line-height': '1.8 !important',
+          'padding': '0 5% !important',
+          'max-width': '800px !important',
+          'margin': '0 auto !important',
+        },
+        'p': {
+          'margin-bottom': '1.5em !important',
+          'text-indent': '0 !important',
         },
         'h1, h2, h3, h4, h5, h6': {
           'color': isDark ? '#f1f5f9 !important' : '#0f172a !important',
+          'margin-top': '2em !important',
+          'margin-bottom': '1em !important',
+          'font-weight': '700 !important',
+        },
+        'a': {
+          'color': '#6366f1 !important',
+          'text-decoration': 'none !important',
         },
       });
     }

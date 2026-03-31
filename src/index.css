@@ -611,8 +611,8 @@ img {
   align-items: center;
   justify-content: center;
   font-size: var(--text-sm);
-  opacity: 0;
-  transition: opacity var(--transition-fast);
+  opacity: 0.8;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
   backdrop-filter: blur(4px);
   z-index: 2;
 }
@@ -624,6 +624,7 @@ img {
 .book-card-delete:hover {
   background: rgba(239, 68, 68, 1);
   transform: scale(1.1);
+  opacity: 1;
 }
 
 /* Upload Zone */
