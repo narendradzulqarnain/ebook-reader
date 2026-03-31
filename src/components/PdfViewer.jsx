@@ -36,18 +36,20 @@ export default function PdfViewer({ url, onTextSelected, lastPage, onPageChanged
 
   // Handle text selection on the PDF page
   const handleMouseUp = useCallback(() => {
-    const selection = window.getSelection();
-    if (selection && selection.toString().trim()) {
-      const text = selection.toString().trim();
-      const range = selection.getRangeAt(0);
-      const rect = range.getBoundingClientRect();
-      onTextSelected(text, {
-        x: rect.left + rect.width / 2,
-        y: rect.top,
-        width: rect.width,
-        height: rect.height,
-      });
-    }
+    setTimeout(() => {
+      const selection = window.getSelection();
+      if (selection && selection.toString().trim()) {
+        const text = selection.toString().trim();
+        const range = selection.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        onTextSelected(text, {
+          x: rect.left + rect.width / 2,
+          y: rect.top,
+          width: rect.width,
+          height: rect.height,
+        });
+      }
+    }, 50);
   }, [onTextSelected]);
 
   // Keyboard navigation

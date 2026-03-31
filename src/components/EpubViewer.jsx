@@ -95,6 +95,35 @@ export default function EpubViewer({
       }
     });
 
+    // Fallback native listeners inside the iframe
+    rendition.hooks.content.register((contents) => {
+      const doc = contents.document;
+      
+      const handleNativeSelection = () => {
+        setTimeout(() => {
+          const selection = contents.window.getSelection();
+          if (selection && selection.toString().trim()) {
+            const text = selection.toString().trim();
+            const range = selection.getRangeAt(0);
+            const rect = range.getBoundingClientRect();
+            
+            const iframe = viewerRef.current.querySelector('iframe');
+            const iframeRect = iframe ? iframe.getBoundingClientRect() : { left: 0, top: 0 };
+            
+            onTextSelected(text, {
+              x: iframeRect.left + rect.left + rect.width / 2,
+              y: iframeRect.top + rect.top,
+              width: rect.width,
+              height: rect.height,
+            });
+          }
+        }, 50);
+      };
+
+      doc.addEventListener('mouseup', handleNativeSelection);
+      doc.addEventListener('touchend', handleNativeSelection);
+    });
+
     // Load TOC
     book.loaded.navigation.then((nav) => {
       if (nav && nav.toc) {
