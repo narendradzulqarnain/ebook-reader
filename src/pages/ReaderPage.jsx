@@ -177,6 +177,7 @@ export default function ReaderPage() {
               onTextSelected={handleTextSelected}
               onTocLoaded={handleTocLoaded}
               renditionRef={renditionRef}
+              onClick={handleViewerClick}
             />
           ) : (
             <PdfViewer

@@ -9,6 +9,7 @@ export default function EpubViewer({
   onTextSelected,
   onTocLoaded,
   renditionRef,
+  onClick,
 }) {
   const viewerRef = useRef(null);
   const bookRef = useRef(null);
@@ -145,6 +146,16 @@ export default function EpubViewer({
         if (timeoutId) clearTimeout(timeoutId);
         setTimeout(handleNativeSelection, 50);
       });
+      
+      // Close popup if tapping/clicking blank space inside the iframe
+      const clearPopup = () => {
+        if (onClick) {
+          // Delay to not conflict with selection logic
+          setTimeout(() => onClick(), 50);
+        }
+      };
+      doc.addEventListener('mousedown', clearPopup);
+      doc.addEventListener('touchstart', clearPopup);
     });
 
     // Load TOC
