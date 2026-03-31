@@ -206,11 +206,44 @@ export default function EpubViewer({
     }
   }, [theme, renditionRef]);
 
+  const handlePrev = useCallback((e) => {
+    e.stopPropagation();
+    if (renditionRef.current) renditionRef.current.prev();
+  }, [renditionRef]);
+
+  const handleNext = useCallback((e) => {
+    e.stopPropagation();
+    if (renditionRef.current) renditionRef.current.next();
+  }, [renditionRef]);
+
   return (
-    <div
-      ref={viewerRef}
-      style={{ width: '100%', height: '100%' }}
-      id="epub-viewer"
-    />
+    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      <div
+        ref={viewerRef}
+        style={{ width: '100%', height: '100%' }}
+        id="epub-viewer"
+      />
+      
+      {/* Page Controls */}
+      <div className="pdf-controls">
+        <button
+          className="btn-icon"
+          onClick={handlePrev}
+          title="Previous page"
+        >
+          ◀
+        </button>
+        <span className="pdf-page-info" style={{ minWidth: 'auto', padding: '0 8px' }}>
+          📖
+        </span>
+        <button
+          className="btn-icon"
+          onClick={handleNext}
+          title="Next page"
+        >
+          ▶
+        </button>
+      </div>
+    </div>
   );
 }
