@@ -237,34 +237,32 @@ export default function EpubViewer({
   }, [renditionRef]);
 
   return (
-    <div className="reader-frame-container">
-      <div className="reader-page-frame" style={{ position: 'relative' }}>
-        <div
-          ref={viewerRef}
-          style={{ width: '100%', height: '100%' }}
-          id="epub-viewer"
-        />
-        
-        {/* Page Controls */}
-        <div className="pdf-controls">
-          <button
-            className="btn-icon"
-            onClick={handlePrev}
-            title="Previous page"
-          >
-            ◀
-          </button>
-          <span className="pdf-page-info" style={{ minWidth: 'auto', padding: '0 8px' }}>
-            📖
-          </span>
-          <button
-            className="btn-icon"
-            onClick={handleNext}
-            title="Next page"
-          >
-            ▶
-          </button>
-        </div>
+    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      <div
+        ref={viewerRef}
+        style={{ width: '100%', height: '100%' }}
+        id="epub-viewer"
+      />
+      
+      {/* Page Controls */}
+      <div className="pdf-controls">
+        <button
+          className="btn-icon"
+          onClick={handlePrev}
+          title="Previous section"
+        >
+          ◀
+        </button>
+        <span className="pdf-page-info" style={{ minWidth: 'auto', padding: '0 8px' }}>
+          📖
+        </span>
+        <button
+          className="btn-icon"
+          onClick={handleNext}
+          title="Next section"
+        >
+          ▶
+        </button>
       </div>
     </div>
   );

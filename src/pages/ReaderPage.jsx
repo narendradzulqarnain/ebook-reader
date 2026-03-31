@@ -187,6 +187,19 @@ export default function ReaderPage() {
             />
           )}
         </div>
+        {/* Sidebar */}
+        {sidebarOpen && (
+          <>
+            <div className="reader-sidebar-overlay" onClick={() => setSidebarOpen(false)} />
+            <ReaderSidebar
+              toc={toc}
+              highlights={highlights}
+              onTocNavigate={handleTocNavigate}
+              onDeleteHighlight={handleDeleteHighlight}
+              onClose={() => setSidebarOpen(false)}
+            />
+          </>
+        )}
       </div>
 
       {/* Selection Popup */}
@@ -216,19 +229,7 @@ export default function ReaderPage() {
         />
       )}
 
-      {/* Sidebar */}
-      {sidebarOpen && (
-        <>
-          <div className="reader-sidebar-overlay" onClick={() => setSidebarOpen(false)} />
-          <ReaderSidebar
-            toc={toc}
-            highlights={highlights}
-            onTocNavigate={handleTocNavigate}
-            onDeleteHighlight={handleDeleteHighlight}
-            onClose={() => setSidebarOpen(false)}
-          />
-        </>
-      )}
+
 
       {/* Settings */}
       {settingsOpen && <SettingsModal onClose={() => setSettingsOpen(false)} />}
